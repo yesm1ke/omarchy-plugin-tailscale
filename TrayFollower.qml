@@ -31,10 +31,13 @@ Item {
   property bool extraHold: false
 
   // The ModuleSlot that hosts the widget (widget -> Loader -> ModuleSlot).
+  // Since Omarchy 4.5 the widget lives in a WidgetHost, which has the same
+  // moduleName / activeItem and is drawn in the slot that holds it (`owner`).
   readonly property var slot: {
     var p = widget ? widget.parent : null
     for (var i = 0; i < 4 && p; i++) {
-      if (p.moduleName !== undefined && p.activeItem !== undefined) return p
+      if (p.moduleName !== undefined && p.activeItem !== undefined)
+        return p.owner !== undefined ? p.owner : p
       p = p.parent
     }
     return null
